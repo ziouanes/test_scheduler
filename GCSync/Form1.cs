@@ -14,6 +14,7 @@ using System;
 using System.Collections.Generic;
 using System.Data;
 using System.Data.SqlClient;
+using System.Configuration;
 using System.IO;
 using System.Linq;
 using System.Management;
@@ -567,7 +568,7 @@ async Task<UserCredential> AuthorizeToGoogle() {
 
         public  bool testcn()
         {
-            using (SqlConnection connection = new SqlConnection(@"server =192.168.100.92;database = dossierMarcher ; user id = log1; password=P@ssword1965** ;MultipleActiveResultSets = True;"))
+            using (SqlConnection connection = new SqlConnection(ConfigurationManager.ConnectionStrings["GCSync.Properties.Settings.dossierMarcherConnectionString"].ConnectionString))
             {
                 try
                 {
