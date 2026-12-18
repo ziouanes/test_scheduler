@@ -29,8 +29,9 @@ GCSync/
   Program.cs                      Entry point
   Form1.cs                        Main ribbon form: scheduler, Google auth, sync logic, tray behaviour
   dossierMarcherDataSet.xsd       Typed DataSet for the Appointments table
-  app.config                      Connection string
-  credentials.json                Google OAuth client file (copied to the output folder)
+  app.config                      App settings (connection string read from connectionStrings.config)
+  credentials.example.json        Shape of the Google OAuth client file (the real credentials.json is not committed)
+  connectionStrings.example.config  Template for the SQL Server connection string
   packages.config                 NuGet packages
   Images/                         Ribbon icons
 ```
@@ -47,8 +48,8 @@ GCSync/
 
 ### Setup
 
-1. Download the OAuth client file from the Google Cloud console and save it as `GCSync/credentials.json` (it is copied next to the executable at build time).
-2. Set your SQL Server connection string in `GCSync/app.config` (`dossierMarcherConnectionString`) and in the `testcn()` method of `Form1.cs`, which is used for the connectivity check.
+1. Download the OAuth client file from the Google Cloud console and save it as `GCSync/credentials.json` (it is copied next to the executable at build time and ignored by git).
+2. Copy `GCSync/connectionStrings.example.config` to `GCSync/connectionStrings.config` and put your own SQL Server server, database and credentials in it. Both the data views and the connectivity check in `testcn()` read it, and the file is ignored by git.
 3. Set the ID of the Google Calendar to synchronize in `Form1.cs` (it is used by the sync, delete and timer handlers).
 4. Open `GCSync.sln` in Visual Studio, restore the NuGet packages and run the project.
 
